@@ -57,7 +57,7 @@ describe('wrangler.toml custom domains (#11)', () => {
   });
 
   it('keeps the service bindings of staging in step with production', () => {
-    const bindings = (config: { services?: { binding: string; service: string }[] }) =>
+    const bindings = (config: { services?: { binding: string; service: string }[] | undefined }) =>
       (config.services ?? []).map(({ binding, service }) => ({ binding, service }));
     expect(bindings(staging())).toEqual(bindings(production()));
   });
